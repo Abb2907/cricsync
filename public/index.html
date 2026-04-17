@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CricSync - Live Stadium Operations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="stadium-header">
+            <div class="logo">🏏 CricSync</div>
+            <div class="stand-selector">
+                <select id="standSelect" class="cyber-select">
+                    <option value="North Stand">North Stand</option>
+                    <option value="South Stand">South Stand</option>
+                    <option value="VIP Box">VIP Box</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Match Pulse Alert (Hidden by default) -->
+        <div id="matchPulseBanner" class="match-pulse hidden">
+            <div class="pulse-icon">⏳</div>
+            <div class="pulse-text">
+                <h3>STRATEGIC TIMEOUT</h3>
+                <h1 id="countdownTimer">02:30</h1>
+                <p>Game resumes shortly!</p>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Gate Density Widget -->
+            <div class="widget card-gate">
+                <div class="widget-header">
+                    <span class="icon">⛩️</span>
+                    <h2>Gate Density</h2>
+                </div>
+                <div class="widget-body center-content">
+                    <div class="density-circle">
+                        <span id="gateDensityPercentage">--%</span>
+                    </div>
+                </div>
+                <div class="widget-footer">
+                    <p id="gateMessage">Loading data...</p>
+                </div>
+            </div>
+
+            <!-- Smart Concessions Widget -->
+            <div class="widget card-food">
+                <div class="widget-header">
+                    <span class="icon">🍔</span>
+                    <h2>Food & Merch</h2>
+                </div>
+                <div class="widget-body">
+                    <div class="wait-time-display">
+                        <span class="time-big" id="foodWaitTime">--</span>
+                        <span class="time-unit">mins</span>
+                    </div>
+                    <p class="wait-label">Current Wait Time</p>
+                </div>
+            </div>
+
+            <!-- Restroom Tracker Widget -->
+            <div class="widget card-restroom">
+                <div class="widget-header">
+                    <span class="icon">🚻</span>
+                    <h2>Restrooms</h2>
+                </div>
+                <div class="widget-body center-content">
+                    <div id="restroomIndicator" class="status-indicator status-unknown">
+                        <div class="pulsing-core"></div>
+                    </div>
+                </div>
+                <div class="widget-footer">
+                    <h3 id="restroomStatusText">Unknown</h3>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Admin Controls (For Demo Purposes) -->
+        <div class="admin-panel">
+            <p>Admin Controls (Demo)</p>
+            <button id="btnFlashSync" class="btn-action btn-flash">Trigger Flash-Sync ⚡</button>
+            <button id="btnTimeout" class="btn-action btn-timeout">Start Timeout ⏱️</button>
+        </div>
+
+        <!-- Flash Sync Overlay -->
+        <div id="flashOverlay" class="flash-overlay"></div>
+    </div>
+</body>
+</html>
